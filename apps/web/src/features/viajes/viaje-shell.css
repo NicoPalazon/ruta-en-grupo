@@ -1,0 +1,82 @@
+/* Shell del viaje · rediseño v2: barra flotante + isla arriba, dock abajo, sin barra lateral. */
+
+.viaje-shell {
+  min-height: 100dvh;
+}
+.viaje-contenido {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 96px 40px 140px;
+}
+.viaje-contenido:focus {
+  outline: none;
+}
+.viaje-contenido > .aviso {
+  margin-bottom: 1rem;
+}
+.viaje-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.viaje-contenido-mapa {
+  max-width: none;
+  padding: 72px 16px 110px;
+}
+.viaje-contenido-mapa .mapa {
+  min-height: 420px;
+  height: calc(100dvh - 200px);
+}
+
+.viaje-integrantes {
+  display: flex;
+  align-items: center;
+  padding-left: 6px;
+}
+.viaje-integrantes .avatar {
+  margin-left: -6px;
+  border: 2px solid var(--niebla);
+}
+.viaje-integrantes-mas {
+  font-family: var(--mono);
+  color: var(--tinta-2);
+  font-size: 0.72rem;
+  padding-left: 8px;
+}
+
+.viaje-saltar {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  padding: 10px 16px;
+  z-index: 60;
+  background: var(--papel);
+  color: var(--lago);
+  font-size: 0.875rem;
+}
+.viaje-saltar:focus {
+  top: 10px;
+}
+.viaje-shell :focus-visible {
+  outline: 2px solid var(--bengala);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .viaje-contenido {
+    padding: 96px 24px 130px;
+  }
+}
+@media (max-width: 640px) {
+  .viaje-contenido {
+    padding: 120px 16px 120px;
+  }
+  .viaje-contenido-mapa {
+    padding: 112px 8px 100px;
+  }
+  .viaje-integrantes {
+    display: none;
+  }
+}

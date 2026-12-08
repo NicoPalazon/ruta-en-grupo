@@ -1,0 +1,81 @@
+.cuenta-app { min-height: 100dvh; background: var(--niebla); }
+.cuenta-barra { min-height: 76px; display: flex; align-items: center; gap: 40px; padding: 14px max(24px, calc((100vw - 1120px) / 2)); border-bottom: 1px solid var(--linea); }
+.cuenta-marca { display: inline-flex; align-items: center; gap: 10px; color: var(--tinta); text-decoration: none; font-size: 1rem; font-weight: 650; white-space: nowrap; }
+.cuenta-marca svg { color: var(--lago); }
+.cuenta-barra nav { display: flex; align-self: stretch; align-items: center; gap: 24px; }
+.cuenta-barra nav a { display: flex; align-items: center; min-height: 44px; color: var(--tinta-2); text-decoration: none; font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+.cuenta-barra nav a[aria-current] { color: var(--tinta); box-shadow: inset 0 -2px 0 var(--bengala); }
+.cuenta-barra .cuenta-usuario { margin-left: auto; display: flex; gap: 9px; min-height: 44px; color: var(--tinta); font-family: inherit; }
+.cuenta-usuario > span:not(.avatar) { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cuenta-contenido { max-width: 1120px; padding: 48px 24px 72px; margin: auto; }
+.cuenta-titulo { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 32px; }
+.cuenta-titulo h1 { font-size: 2rem; letter-spacing: -.025em; font-weight: 650; }
+.cuenta-titulo p { color: var(--tinta-2); margin-top: 9px; font-size: .9375rem; max-width: 65ch; }
+.cuenta-viajes { list-style: none; padding: 0; margin: 0; counter-reset: viaje; }
+.cuenta-viaje { display: flex; gap: 24px; align-items: center; padding: 22px 4px; color: var(--tinta); text-decoration: none; border-bottom: 1px solid var(--linea); counter-increment: viaje; transition: padding 160ms ease-out, background-color 160ms ease-out; }
+.cuenta-viaje:hover { padding-left: 14px; background: var(--niebla-2); }
+.cuenta-icono { width: 44px; flex: none; font-family: var(--mono); font-size: .8rem; color: var(--tinta-2); }
+.cuenta-icono::before { content: counter(viaje, decimal-leading-zero); }
+.cuenta-viaje-datos { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; flex: 1; min-width: 0; }
+.cuenta-viaje h2 { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1; letter-spacing: -.03em; font-weight: 800; overflow-wrap: anywhere; }
+.cuenta-viaje-datos > span { color: var(--tinta-2); font-family: var(--mono); font-size: .75rem; }
+.cuenta-rol { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); }
+.cuenta-viaje > svg { color: var(--bengala); flex: none; }
+.cuenta-vacio { padding: 40px 28px; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); color: var(--tinta-2); }
+.cuenta-vacio > svg { color: var(--lago); }
+.cuenta-vacio .vacio { padding-bottom: 0; }
+.perfil-panel { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); max-width: 640px; padding: 28px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 20px; }
+.perfil-panel h2 { font-size: 1.0625rem; margin-bottom: 6px; }
+.perfil-panel form { grid-column: 1 / -1; border-top: 1px solid var(--linea); padding-top: 24px; gap: 22px; }
+.perfil-panel input[readonly] { background: var(--niebla); color: var(--tinta-2); }
+.perfil-guardado { color: var(--positivo); font-size: .875rem; }
+.cuenta-saltar { position: fixed; top: -100px; left: 16px; background: var(--papel); padding: 12px; z-index: 60; }
+.cuenta-saltar:focus { top: 12px; }
+.acceso-cuenta { min-height: 100dvh; }
+.acceso-cuenta > header { display: flex; justify-content: space-between; align-items: center; padding: 24px 32px; gap: 16px; background: var(--papel); border-bottom: 1px solid var(--linea); }
+.acceso-cuenta nav { display: flex; gap: 8px; align-items: center; }
+.acceso-cuenta nav a { font-size: .875rem; }
+.acceso-cuenta .acceso-form { width: min(100%, 480px); max-width: none; margin: 56px auto; padding: 32px; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); gap: 24px; }
+.acceso-cuenta h1 { font-size: 1.625rem; }
+.acceso-cuenta .bajada { font-size: .9375rem; margin-top: 10px; }
+.acceso-cuenta form { gap: 20px; }
+.acceso-cuenta .acceso-cambio { font-size: .875rem; text-align: center; }
+.acceso-cuenta .acceso-form > header { border-bottom: 1px solid var(--linea); padding-bottom: 24px; }
+@media (max-width: 650px) {
+  .cuenta-barra { gap: 16px; padding: 12px 20px; flex-wrap: wrap; }
+  .cuenta-barra nav { order: 3; width: 100%; gap: 24px; }
+  .cuenta-barra .cuenta-usuario { padding: 4px; }
+  .cuenta-usuario > span:not(.avatar) { display: none; }
+  .cuenta-contenido { padding: 32px 20px 56px; }
+  .cuenta-titulo { align-items: flex-start; flex-wrap: wrap; gap: 18px; margin-bottom: 24px; }
+  .cuenta-titulo h1 { font-size: 1.75rem; }
+  .cuenta-titulo p { font-size: .875rem; }
+  .cuenta-viaje { padding: 18px 16px; gap: 14px; flex-wrap: wrap; }
+  .cuenta-viaje-datos { flex-basis: calc(100% - 64px); }
+  .cuenta-viaje > svg { margin-left: auto; }
+  .cuenta-icono { width: 42px; height: 42px; }
+  .perfil-panel { padding: 20px; gap: 16px; }
+  .perfil-panel .avatar { width: 44px !important; height: 44px !important; }
+  .acceso-cuenta > header { padding: 16px 20px; flex-wrap: wrap; }
+  .acceso-cuenta > header nav { width: 100%; }
+  .acceso-cuenta .acceso-form { margin: 24px auto; width: calc(100% - 32px); padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { .cuenta-viaje { transition: none; } }
+.invitacion-cuenta { gap: 28px; }
+.invitacion-cuenta .invitacion-tarjeta { border: 1px solid var(--linea); border-radius: var(--radio); padding: 28px; background: var(--papel); }
+.invitacion-cuenta .viaje-titulo { font-size: 1.75rem; }
+.invitacion-cuenta .invitacion-tarjeta > .pila { margin-top: 24px; }
+
+/* Rediseño v2 · la barra de cuenta comparte la marca y el menú del viaje. */
+.cuenta-barra .barra-v2-derecha { margin-left: auto; }
+.cuenta-icono svg { display: none; }
+.cuenta-vacio, .perfil-panel { border-radius: var(--radio); }
+@media (max-width: 650px) {
+  .cuenta-viaje:hover { padding-left: 4px; }
+  .cuenta-icono { width: 28px; }
+}
+/* Rediseño v2 · acceso: sin tarjeta, palabra grande y campos subrayados. */
+.acceso-cuenta > header { background: none; }
+.acceso-cuenta .acceso-form { background: none; border: 0; border-top: 1px solid var(--tinta); border-radius: 0; padding: 32px 0; }
+.acceso-cuenta .acceso-form > header { display: grid; gap: 10px; }
+.acceso-cuenta h1.acceso-palabra { font-size: clamp(3.4rem, 9vw, 5.2rem); }

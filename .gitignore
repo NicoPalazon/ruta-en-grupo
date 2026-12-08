@@ -1,0 +1,16 @@
+node_modules/
+dist/
+/apps/api/build/
+coverage/
+.env
+*.log
+.DS_Store
+.turbo/
+__pycache__/
+*.pyc
+.pytest_cache/
+.next/
+next-env.d.ts
+*.egg-info/
+.venv/
+*.tsbuildinfo

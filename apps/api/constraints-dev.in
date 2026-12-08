@@ -1,0 +1,17 @@
+# Conservar los majors de los mínimos declarados en pyproject.toml al crear el
+# primer lock. Las actualizaciones posteriores se revisan con Nicolás.
+fastapi<1
+uvicorn<1
+pydantic<3
+email-validator<3
+sqlalchemy<3
+asyncpg<1
+alembic<2
+psycopg2-binary<3
+pyjwt<3
+bcrypt<5
+pytest<9
+pytest-asyncio<1
+httpx<1
+websockets<13
+ruff<0.16

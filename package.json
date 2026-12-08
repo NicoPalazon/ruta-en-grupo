@@ -1,0 +1,15 @@
+{
+  "name": "organizador-viajes",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Organizador de viajes grupales — TP Arquitectura de Aplicaciones Web 2C 2026 (FastAPI + Next.js)",
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev:web": "pnpm --filter @viajes/web dev",
+    "build:web": "pnpm --filter @viajes/web build",
+    "start:web": "pnpm --filter @viajes/web start",
+    "typecheck": "pnpm --filter @viajes/web typecheck",
+    "lint": "pnpm --filter @viajes/web lint",
+    "api:generar": "pnpm --filter @viajes/web api:generar"
+  }
+}

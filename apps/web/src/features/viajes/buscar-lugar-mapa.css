@@ -1,0 +1,30 @@
+.buscador-lugar-mapa small {
+  display: block;
+  color: var(--tinta-2);
+  font-size: 0.8rem;
+}
+
+.sugerencias-lugar-mapa {
+  list-style: none;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+}
+
+.sugerencias-lugar-mapa li {
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  color: var(--tinta);
+}
+
+.sugerencias-lugar-mapa li + li {
+  border-top: 1px solid var(--linea);
+}
+
+.sugerencias-lugar-mapa li:hover,
+.sugerencias-lugar-mapa [aria-selected='true'] {
+  background: var(--lago-claro);
+}

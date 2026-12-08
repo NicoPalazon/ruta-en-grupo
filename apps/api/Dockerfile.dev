@@ -1,0 +1,22 @@
+# Digest del índice multiplataforma: Linux amd64 y arm64 nativos.
+FROM python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    ENTORNO=desarrollo
+
+WORKDIR /workspace/apps/api
+COPY apps/api/requirements-dev.lock ./
+RUN pip install --no-cache-dir --require-hashes -r requirements-dev.lock
+
+RUN useradd --create-home app && chown -R app:app /workspace
+COPY --chown=app:app apps/api/pyproject.toml apps/api/alembic.ini ./
+COPY --chown=app:app apps/api/viajes ./viajes
+COPY --chown=app:app apps/api/migrations ./migrations
+COPY --chown=app:app apps/api/tests ./tests
+USER app
+
+EXPOSE 8000
+# Un solo proceso de aplicación durante el desarrollo.
+CMD ["uvicorn", "viajes.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload", "--reload-dir", "viajes", "--ws-max-size", "4096", "--ws-max-queue", "16", "--ws-per-message-deflate", "false"]

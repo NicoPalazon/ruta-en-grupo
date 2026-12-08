@@ -1,0 +1,57 @@
+[project]
+name = "viajes-api"
+version = "0.2.0"
+description = "API del Organizador de viajes grupales — monolito modular FastAPI (HTTP + WebSocket)"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "email-validator>=2.1",
+  "sqlalchemy[asyncio]>=2.0.30",
+  "asyncpg>=0.29",
+  "alembic>=1.13",
+  "psycopg2-binary>=2.9",
+  "pyjwt>=2.8",
+  "bcrypt>=4.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27", "websockets>=12", "ruff>=0.15"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["viajes*"]
+
+# Ruff: lint del backend (mismo comando en pre-commit y en CI).
+# Reglas elegidas para detectar errores reales sin reescribir el estilo del código existente.
+# El formateo (`ruff format`) no se exige todavía: reformatearía todos los archivos de una vez.
+[tool.ruff]
+target-version = "py312"
+line-length = 160
+extend-exclude = ["migrations/versions"]
+
+[tool.ruff.lint]
+select = [
+  "E4", "E7", "E9", "F",  # errores de sintaxis, imports y nombres sin usar (base de ruff)
+  "I",                    # orden de imports
+  "B",                    # bugbear: errores típicos (defaults mutables, closures en loops…)
+  "UP",                   # sintaxis moderna de Python 3.12
+]
+ignore = [
+  "E741",  # `l` como nombre de variable (se usa para "lugar"/"línea" en todo el código)
+  "E701",  # `if x: return` en una línea: estilo usado en el código existente
+]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI declara dependencias como default de parámetros: no es el bug que B008 busca.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path", "fastapi.Body", "fastapi.Header"]

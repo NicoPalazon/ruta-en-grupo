@@ -1,0 +1,35 @@
+{
+  "name": "@viajes/web",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "typecheck": "tsc --noEmit",
+    "test": "echo 'web: cubierto por los e2e de la API y la prueba en navegador'",
+    "lint": "eslint .",
+    "api:generar": "cd ../api && $(test -x .venv/bin/python && echo .venv/bin/python || echo python) ../../scripts/exportar_openapi.py ../web/openapi.json && cd ../web && openapi-typescript openapi.json -o src/shared/esquema-api.d.ts && rm openapi.json"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.59.20",
+    "lucide-react": "1.73.0",
+    "maplibre-gl": "^4.7.1",
+    "motion": "14.14.0",
+    "next": "^15.0.3",
+    "openapi-fetch": "^0.17.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.7",
+    "@types/node": "^22.9.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "15.5.29",
+    "openapi-typescript": "^7.13.0",
+    "postcss": "^8.4.31",
+    "typescript": "^5.6.3"
+  }
+}

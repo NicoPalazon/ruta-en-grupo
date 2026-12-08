@@ -1,0 +1,129 @@
+.organizacion {
+  max-width: 1100px;
+}
+.organizacion-cabecera {
+  margin-bottom: 24px;
+}
+.organizacion h2,
+.finanzas h2 {
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  margin: 0 0 6px;
+}
+.organizacion-cabecera p,
+.organizacion-ayuda {
+  color: var(--tinta-2);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.seccion-vistas {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--linea);
+  margin: 0 0 28px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.seccion-vistas a,
+.seccion-vistas button {
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 550;
+  white-space: nowrap;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  margin-bottom: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--tinta-2);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+.seccion-vistas [aria-current="page"],
+.seccion-vistas [aria-pressed="true"] {
+  border-bottom-color: var(--lago);
+  color: var(--lago-osc);
+}
+.seccion-vistas a:hover,
+.seccion-vistas button:hover {
+  background: var(--niebla-2);
+  color: var(--lago-osc);
+}
+.seccion-vistas a:focus-visible,
+.seccion-vistas button:focus-visible {
+  outline: 2px solid var(--lago);
+  outline-offset: -3px;
+}
+.organizacion .seccion {
+  margin: 0 0 24px;
+}
+.organizacion .fila {
+  padding-left: 0;
+  gap: 12px;
+}
+.organizacion .fila::before {
+  display: none;
+}
+.organizacion .fila-alerta {
+  background: var(--senal-claro);
+}
+.organizacion .fila-titulo {
+  overflow-wrap: anywhere;
+}
+.organizacion .seccion > h3 {
+  font-size: 1.125rem;
+}
+.organizacion form.en-linea {
+  margin: 20px 0;
+}
+.organizacion .campo {
+  min-width: 0;
+}
+.organizacion-ayuda {
+  border-top: 1px solid var(--linea);
+  margin-top: 32px;
+  padding-top: 20px;
+}
+.organizacion .zona-final {
+  margin-top: 24px;
+  border-top: 1px solid var(--linea);
+  padding-top: 20px;
+}
+@media (max-width: 600px) {
+  .seccion-vistas {
+    gap: 0;
+    margin-bottom: 20px;
+  }
+  .seccion-vistas a,
+  .seccion-vistas button {
+    padding: 10px 12px;
+  }
+  .organizacion .en-linea {
+    align-items: stretch;
+  }
+  .organizacion .fila .boton {
+    font-size: 0.8125rem;
+  }
+}
+.grupo-invitaciones { border-top: 1px solid var(--linea); margin-top: 32px; padding-top: 28px; }
+.grupo-invitaciones > h3 { margin-bottom: 20px; }
+.grupo-enlace { display: grid; gap: 12px; max-width: 720px; }
+.grupo-copiar { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grupo-copiar small { color: var(--tinta-2); max-width: 35ch; }
+.actividad-encuentro { flex-basis: 100%; min-width: 0; font-size: .875rem; }
+.actividad-encuentro:has(strong) { border-top: 1px solid var(--linea); padding-top: 12px; margin-top: 8px; }
+.actividad-encuentro p { color: var(--tinta-2); margin-top: 4px; }
+.parada[id] { scroll-margin-top: 24px; }
+
+.participantes-selector { border: 1px solid var(--linea); border-radius: var(--radio); padding: 1rem; display: grid; gap: .75rem; }
+.participantes-selector label { display: flex; gap: .6rem; align-items: center; }
+.actividad-menu { position: relative; }
+.actividad-menu summary { cursor: pointer; padding: .5rem; color: var(--tinta-2); }
+.actividad-menu[open] { background: white; border: 1px solid var(--linea); padding: .5rem; border-radius: var(--radio); }
+.itinerario-pendientes { padding: 1.5rem 0; }
+.seccion-vistas > button { background: none; border: 0; padding: .8rem; cursor: pointer; color: var(--tinta-2); }
+.seccion-vistas > button[aria-pressed="true"] { color: var(--lago); border-bottom: 2px solid var(--lago); }

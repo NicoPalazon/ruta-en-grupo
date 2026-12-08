@@ -1,0 +1,9 @@
+from typing import Protocol
+
+from ..domain.posicion import PosicionCompartida
+
+
+class PosicionStore(Protocol):
+    async def guardar(self, p: PosicionCompartida) -> None: ...
+    async def listar(self, viaje_id: str, generaciones: dict[str, int]) -> list[dict]: ...
+    async def eliminar(self, viaje_id: str, miembro_id: str | None) -> None: ...
